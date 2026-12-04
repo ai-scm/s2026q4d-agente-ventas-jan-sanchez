@@ -7,7 +7,27 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ventas_dev}
     volumes:
       - database-data:/var/lib/postgresql/data
-      - ./create_table.sql:/docker-entrypoint-initdb.d/001-create-table.sql:ro
+
+      - type: bind
+        source: ./create_table.sql
+        target: /docker-entrypoint-initdb.d/001-create-table.sql
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./load_data.sql
+        target: /docker-entrypoint-initdb.d/002-load-data.sql
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./data/ventas.csv
+        target: /docker-entrypoint-initdb.d/ventas.csv
+        read_only: true
+        bind:
+          create_host_path: false
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
