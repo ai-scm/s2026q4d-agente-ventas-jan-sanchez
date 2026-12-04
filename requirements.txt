@@ -11,6 +11,8 @@ psycopg[binary]>=3.2,<4.0
 # Agent orchestration and MCP tool integration
 langgraph>=0.2,<2.0
 langchain-mcp-adapters>=0.1,<1.0
+langchain-google-genai>=2.0,<5.0
+pydantic>=2.9,<3.0
 
 # Load local environment variables during development
 python-dotenv>=1.0,<2.0
