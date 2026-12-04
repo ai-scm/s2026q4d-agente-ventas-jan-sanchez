@@ -1,0 +1,16 @@
+# UI
+streamlit>=1.40,<2.0
+
+# Data processing and visualizations
+pandas>=2.2,<4.0
+plotly>=5.24,<7.0
+
+# PostgreSQL driver
+psycopg[binary]>=3.2,<4.0
+
+# Agent orchestration and MCP tool integration
+langgraph>=0.2,<2.0
+langchain-mcp-adapters>=0.1,<1.0
+
+# Load local environment variables during development
+python-dotenv>=1.0,<2.0

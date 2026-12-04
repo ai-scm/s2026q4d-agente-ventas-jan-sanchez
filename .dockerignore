@@ -1,0 +1,28 @@
+.git
+.gitignore
+.dockerignore
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python environments and generated files
+.venv
+venv
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Generated exports and logs
+exports
+*.log
+
+# Editor and OS files
+.idea
+.vscode
+.DS_Store
